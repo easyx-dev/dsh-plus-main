@@ -1,0 +1,6 @@
+[submodule "dsh-plus"]
+	path = dsh-plus
+	url = https://github.com/lvyueyang/dsh-plus-plugin.git
+[submodule "dsh-plus-relay"]
+	path = dsh-plus-relay
+	url = https://github.com/lvyueyang/dsh-plus-relay.git
