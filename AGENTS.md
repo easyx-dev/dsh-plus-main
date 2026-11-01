@@ -18,9 +18,9 @@
 - **以代码为准。** 文档与代码冲突时，改文档。子仓库历史文档里有多处已被代码推翻的断言，**不要**据此推理（清单见 [`docs/04-文档漂移与修正.md`](./docs/04-文档漂移与修正.md)）。
 - **子仓库是独立 git 仓库**（git submodule）。在子仓库内的提交要在子仓库里做，根仓库只记录指针。根仓库的 `git status` 显示 `m` 表示子仓库有未提交改动或指针已前移。
 - **不要跨仓库共享代码。** 两侧唯一的共享物是**线协议**：`dsh-plus-plugin/packages/remote/src/protocol.ts` 与 `dsh-plus-relay/app/src/tunnel/protocol.ts` 是同一协议的两次实现。**任何一侧改动都必须同步另一侧**，并用 `npm --prefix dsh-plus-plugin run test:integration` 验证（`test/integration/protocol-sync.test.ts` 做 token 级归一化比较，忽略格式差异）。
-- **前缀已归零：relay 自己占根，设备只占 `/d/<deviceId>/`。** 不再有管理端 basepath / `RELAY_ADMIN_BASE`：`app/vite.config.ts` 不设 router `basepath`，运行时分流只认 `/d/<id>`（`app/src/tunnel/host.ts` 的 `parseDevicePath`）；`app/server/middleware/tunnel.ts` 对 `/dsh_relay/**` 只做 301/308 兼容跳转。**Vite 的 `base` 必须保持为 `/`**（资源始终从根提供）。
+- **前缀已归零：relay 自己占根，设备只占 `/d/<deviceId>/`。** 不再有管理端 basepath / `RELAY_ADMIN_BASE`：`app/vite.config.ts` 不设 router `basepath`，运行时分流只认 `/d/<id>`（`app/src/tunnel/host.ts` 的 `parseDevicePath`）；旧前缀 `/dsh_relay/**` 的兼容跳转层已整体删除（现在按未匹配路径返回 404）。**Vite 的 `base` 必须保持为 `/`**（资源始终从根提供）。
 - **设备用 `/d/<deviceId>/` 区分，不用域名。** 设备 ID 是 `tunnel_device.id`（UUID）；relay 剥掉该前缀后按 origin-root 转发给 DSH。**不要**再引入「每设备一个 authority」的模型：它会让同一域名下同时只能有一台设备在线。
-- **不得削弱三层认证。** 设备绑定码一次性（用户用客户端账号在 relay 网页登录并授权）、设备密钥可吊销、浏览器访问必须过 relay 登录。任何「为调试方便」而放开的认证豁免都必须可关闭，且默认关闭。
+- **不得削弱三层认证。** 设备绑定码一次性（用户用管理端账号在 relay 网页登录并授权）、设备密钥可吊销、浏览器访问必须过 relay 登录。任何「为调试方便」而放开的认证豁免都必须可关闭，且默认关闭。
 - **不要提交密钥、`.env`、临时产物。** relay 的临时文件放 `.tmp/`，SQLite 数据库文件在 `app/data/`（已 gitignore）；插件的构建产物 `dist/` 与 `node_modules/` 已被 gitignore。
 - **禁止私自提交。** 必须用户明确要求「提交」才执行 `git commit`（在正确的子仓库里）。
 - 语言：**代码注释、文档、提交信息一律简体中文**（插件包的 TS 源码注释是英文，保持原样，不要为统一而重写）。
