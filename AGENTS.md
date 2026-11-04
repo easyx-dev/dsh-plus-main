@@ -52,6 +52,7 @@ dsh-plus-relay-deploy  docker-compose.yml + frps 配置 + .env → 部署机执�
 | 修已知缺陷 / 接续未完成项 | [`docs/03-已知缺陷与待办.md`](./docs/03-已知缺陷与待办.md) |
 | 跑验证 / 本地起服务 | [`docs/05-验证与运行.md`](./docs/05-验证与运行.md) |
 | 改插件（frpc 守护、凭据代理、绑定） | `dsh-plus-plugin/packages/remote/src/`（`frpc-supervisor.ts` / `local-dsh-proxy.ts`），约定见 `dsh-plus-plugin/docs/05-工程约定.md` |
+| 改 `.agents` 项目命令（`/` 唤起、命名、展开、内置保护） | `dsh-plus-plugin/packages/agent-commands/src/`，设计与限制见 `dsh-plus-plugin/docs/10-项目-agents-命令.md` |
 | 桌面端看不到插件 / 该用哪个 profile | `dsh-plus-plugin/docs/08-部署与生产配置.md` §3.0。`desktop` 是 Electron 保留 profile（CLI 拒绝启动/管插件，但**读**它的 patch 层）；插件写进 `~/.dsh/profiles/desktop/cordis.patch.yml`，或直接用 `web` |
 | 改 relay（隧道、管理端、路由分流、安全头、WebSocket 分发） | `dsh-plus-relay/app/src/tunnel/`、`app/server/`（仅中间件/插件，无路由），约定见 `dsh-plus-relay/AGENTS.md` |
 | 改 relay 管理端页面 | `dsh-plus-relay/app/src/routes/admin/`，按该仓库的 admin-design 规范 |
