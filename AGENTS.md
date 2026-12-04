@@ -8,7 +8,7 @@
 
 | 目录 | 角色 | 语言/栈 | 子仓库规则 |
 |---|---|---|---|
-| `dsh-plus-plugin/` | 目标机侧 DSH 插件（frpc 守护 + 凭据代理 + Git 面板）+ 方案文档 + 测试（Vitest/Playwright） | TS / Node ≥ 24 | [`dsh-plus-plugin/README.md`](./dsh-plus-plugin/README.md)（该仓库暂无 AGENTS.md，约定散在 `docs/05-工程约定.md`） |
+| `dsh-plus-plugin/` | 目标机侧 DSH 插件（frpc 守护 + 凭据代理 + `.agents` 命令 + 对话区 Mermaid 增强）+ 方案文档 + 测试（Vitest/Playwright） | TS / Node ≥ 24 | [`dsh-plus-plugin/README.md`](./dsh-plus-plugin/README.md)（该仓库暂无 AGENTS.md，约定散在 `docs/05-工程约定.md`） |
 | `dsh-plus-relay/` | 公网侧 relay（隧道服务端 + fsdx 管理端）+ **应用镜像的构建源** | TanStack Start + Nitro 3 | [`dsh-plus-relay/AGENTS.md`](./dsh-plus-relay/AGENTS.md) |
 | `dsh-plus-relay-deploy/` | **部署编排**：compose、frps 配置、证书脚本、环境变量模板 | Docker Compose | [`dsh-plus-relay-deploy/README.md`](./dsh-plus-relay-deploy/README.md) |
 
@@ -19,7 +19,7 @@
 生产与自托管**只拉部署仓库**，然后 `docker compose up -d`：
 
 ```
-dsh-plus-relay       写代码 → CI 打 tag 时构建镜像 → ghcr.io/lvyueyang/dsh-plus-relay:<tag>
+dsh-plus-relay       写代码 → CI 打 tag 时构建镜像 → ghcr.io/easyx-dev/dsh-plus-relay:<tag>
                           ↓（image 引用）
 dsh-plus-relay-deploy  docker-compose.yml + frps 配置 + .env → 部署机执行 compose
 ```
@@ -56,7 +56,7 @@ dsh-plus-relay-deploy  docker-compose.yml + frps 配置 + .env → 部署机执�
 | 桌面端看不到插件 / 该用哪个 profile | `dsh-plus-plugin/docs/08-部署与生产配置.md` §3.0。`desktop` 是 Electron 保留 profile（CLI 拒绝启动/管插件，但**读**它的 patch 层）；插件写进 `~/.dsh/profiles/desktop/cordis.patch.yml`，或直接用 `web` |
 | 改 relay（隧道、管理端、路由分流、安全头、WebSocket 分发） | `dsh-plus-relay/app/src/tunnel/`、`app/server/`（仅中间件/插件，无路由），约定见 `dsh-plus-relay/AGENTS.md` |
 | 改 relay 管理端页面 | `dsh-plus-relay/app/src/routes/admin/`，按该仓库的 admin-design 规范 |
-| **部署上线（生产/自托管）** | 拉取 [`dsh-plus-relay-deploy`](https://github.com/lvyueyang/dsh-plus-relay-deploy)，按其 [README](./dsh-plus-relay-deploy/README.md)：填 `.env` → `./gen-frp-tls.sh` → `docker compose up -d` |
+| **部署上线（生产/自托管）** | 拉取 [`dsh-plus-relay-deploy`](https://github.com/easyx-dev/dsh-plus-relay-deploy)，按其 [README](./dsh-plus-relay-deploy/README.md)：填 `.env` → `./gen-frp-tls.sh` → `docker compose up -d` |
 | 目标机接入配置 | [`dsh-plus-plugin/docs/08-部署与生产配置.md`](./dsh-plus-plugin/docs/08-部署与生产配置.md)（域名/环境变量章节已按单域名模型修正） |
 | 改部署行为（端口/卷/frps 参数/镜像 tag） | [`dsh-plus-relay-deploy/`](./dsh-plus-relay-deploy/) —— 不动 relay 源码 |
 | 改镜像内容（应用、Dockerfile） | [`dsh-plus-relay/`](./dsh-plus-relay/) —— CI 打 tag 时构建并推 GHCR |

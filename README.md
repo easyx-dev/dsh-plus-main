@@ -8,9 +8,9 @@
 
 | 目录 | 仓库 | 角色 | 技术栈 |
 |---|---|---|---|
-| [`dsh-plus-plugin/`](./dsh-plus-plugin/) | [lvyueyang/dsh-plus-plugin](https://github.com/lvyueyang/dsh-plus-plugin) | **目标机侧**：DSH Host 插件（frpc 守护 + 凭据代理 + Git 面板） | TypeScript / Node ≥ 24 |
-| [`dsh-plus-relay/`](./dsh-plus-relay/) | [lvyueyang/dsh-plus-relay](https://github.com/lvyueyang/dsh-plus-relay) | **公网侧**：relay 应用（隧道编排 + 管理端）+ **镜像构建源**，基于 [easyx-dev/fsdx](https://github.com/easyx-dev/fsdx) 剪裁 | TanStack Start + Nitro 3 + React 19 + SQLite/Drizzle + antd 6 |
-| [`dsh-plus-relay-deploy/`](./dsh-plus-relay-deploy/) | [lvyueyang/dsh-plus-relay-deploy](https://github.com/lvyueyang/dsh-plus-relay-deploy) | **部署编排**：compose + frps 配置 + 证书脚本；生产部署拉这个仓库 | Docker Compose |
+| [`dsh-plus-plugin/`](./dsh-plus-plugin/) | [easyx-dev/dsh-plus-plugin](https://github.com/easyx-dev/dsh-plus-plugin) | **目标机侧**：DSH Host 插件（frpc 守护 + 凭据代理 + `.agents` 命令 + 对话区 Mermaid 增强） | TypeScript / Node ≥ 24 |
+| [`dsh-plus-relay/`](./dsh-plus-relay/) | [easyx-dev/dsh-plus-relay](https://github.com/easyx-dev/dsh-plus-relay) | **公网侧**：relay 应用（隧道编排 + 管理端）+ **镜像构建源**，基于 [easyx-dev/fsdx](https://github.com/easyx-dev/fsdx) 剪裁 | TanStack Start + Nitro 3 + React 19 + SQLite/Drizzle + antd 6 |
+| [`dsh-plus-relay-deploy/`](./dsh-plus-relay-deploy/) | [easyx-dev/dsh-plus-relay-deploy](https://github.com/easyx-dev/dsh-plus-relay-deploy) | **部署编排**：compose + frps 配置 + 证书脚本；生产部署拉这个仓库 | Docker Compose |
 
 **部署只需第三个仓库**：镜像由 relay 仓库的 CI 打 tag 时构建推送到 GHCR，部署仓库只引用 tag。
 
@@ -196,7 +196,7 @@ pnpm dev                          # http://127.0.0.1:7788/
 pnpm build && node app/.output/server/index.mjs   # 生产形态
 
 # ---- 部署（生产 / 自托管：只拉这一个仓库）----
-git clone https://github.com/lvyueyang/dsh-plus-relay-deploy.git
+git clone https://github.com/easyx-dev/dsh-plus-relay-deploy.git
 cd dsh-plus-relay-deploy
 cp .env.example .env              # 必填 RELAY_VERSION / JWT_SECRET / FRP_AUTH_TOKEN / FRP_HOOK_SECRET
 ./gen-frp-tls.sh ./.volumes/frp-tls "$RELAY_PUBLIC_HOST"
