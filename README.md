@@ -127,7 +127,7 @@ npm run build                     # 改完源码跑一次，然后重启桌面 a
 `"@easyx/dsh-plus": "link:.../dsh-plus-plugin/dsh-plus"`，包根被链接进 profile，
 而包的 `exports` 指向 `dist/`。**所以 `npm run build` 之后重启桌面 app 即生效**，无需打包安装。
 
-在桌面 app 的设置页打开「Relay 中继」面板，填入：
+在桌面 app 的左侧栏底部、账户行右侧点开「Relay 中继」地球图标弹窗，填入：
 
 | 字段 | 值 |
 |---|---|
