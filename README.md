@@ -12,7 +12,18 @@
 | [`dsh-plus-relay/`](./dsh-plus-relay/) | [easyx-dev/dsh-plus-relay](https://github.com/easyx-dev/dsh-plus-relay) | **公网侧**：relay 应用（隧道编排 + 管理端）+ **镜像构建源**，基于 [easyx-dev/fsdx](https://github.com/easyx-dev/fsdx) 剪裁 | TanStack Start + Nitro 3 + React 19 + SQLite/Drizzle + antd 6 |
 | [`dsh-plus-relay-deploy/`](./dsh-plus-relay-deploy/) | [easyx-dev/dsh-plus-relay-deploy](https://github.com/easyx-dev/dsh-plus-relay-deploy) | **部署编排**：compose + frps 配置 + 证书脚本；生产部署拉这个仓库 | Docker Compose |
 
-**部署只需第三个仓库**：镜像由 relay 仓库的 CI 打 tag 时构建推送到 GHCR，部署仓库只引用 tag。
+## 发布管线
+
+三个仓库各自负责一段，**触发条件统一是「打 `v*` tag」**：
+
+| 仓库 | tag 之后发生什么 | 产物 |
+|---|---|---|
+| `dsh-plus-plugin` | `verify-version`（tag 必须等于 `dsh-plus/package.json` 的 version）→ typecheck/test/e2e → `npm publish` | **npm 包** `@easyx/dsh-plus`（目标机 `npm install` 就是它） |
+| `dsh-plus-relay` | 校验 tag 等于 `app/package.json` 的 version → `docker build` | **Docker 镜像** `ghcr.io/easyx-dev/dsh-plus-relay:<tag>`（另打 `latest` 与 `sha-<短哈希>`） |
+| `dsh-plus-relay-deploy` | 无 CI，只在服务器上手动 `docker compose up -d` | 部署编排本身（不产生产物） |
+
+**发布三步**：改两个 `package.json` 的 version（插件 `dsh-plus/package.json`、relay `app/package.json`）→ 各仓库提交 → 打同名 tag 并推送。
+上游没打 tag 时，下游不会有新产物——服务器上 `RELAY_VERSION` 也就拉不到新镜像。
 
 ```bash
 git clone --recurse-submodules <this-repo> dsh-super
