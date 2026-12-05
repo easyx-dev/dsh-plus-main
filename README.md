@@ -8,7 +8,7 @@
 
 | 目录 | 仓库 | 角色 | 技术栈 |
 |---|---|---|---|
-| [`dsh-plus-plugin/`](./dsh-plus-plugin/) | [easyx-dev/dsh-plus-plugin](https://github.com/easyx-dev/dsh-plus-plugin) | **目标机侧**：DSH Host 插件（frpc 守护 + 凭据代理 + `.agents` 命令 + 对话区 Mermaid 增强） | TypeScript / Node ≥ 24 |
+| [`dsh-plus-plugin/`](./dsh-plus-plugin/) | [easyx-dev/dsh-plus-plugin](https://github.com/easyx-dev/dsh-plus-plugin) | **目标机侧**：DSH Host 插件（frpc 守护 + 凭据代理 + `.agents` 命令 + 对话区 Mermaid 增强 + 工作台 Git 面板） | TypeScript / Node ≥ 24 |
 | [`dsh-plus-relay/`](./dsh-plus-relay/) | [easyx-dev/dsh-plus-relay](https://github.com/easyx-dev/dsh-plus-relay) | **公网侧**：relay 应用（隧道编排 + 管理端）+ **镜像构建源**，基于 [easyx-dev/fsdx](https://github.com/easyx-dev/fsdx) 剪裁 | TanStack Start + Nitro 3 + React 19 + SQLite/Drizzle + antd 6 |
 | [`dsh-plus-relay-deploy/`](./dsh-plus-relay-deploy/) | [easyx-dev/dsh-plus-relay-deploy](https://github.com/easyx-dev/dsh-plus-relay-deploy) | **部署编排**：compose + frps 配置 + 证书脚本；生产部署拉这个仓库 | Docker Compose |
 
